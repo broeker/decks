@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills 101 — Electric Citizen</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Variables ─────────────────────────────────────────── */
+    :root {
+      --dark:   #060A12;
+      --panel:  #0D1526;
+      --panel2: #101E35;
+      --cyan:   #AAFF00;
+      --amber:  #FFB020;
+      --red:    #FF4D4D;
+      --text:   #DCE8F5;
+      --muted:  #4E6A8A;
+      --border: rgba(170,255,0,0.15);
+      --glow:   rgba(170,255,0,0.25);
+    }
+
+    /* ─── Base ──────────────────────────────────────────────── */
+    .reveal-viewport { background: var(--dark); }
+
+    .reveal-viewport::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(170,255,0,0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .reveal .slides { text-align: left; }
+    .reveal section  { padding: 0.5rem 3.5rem 1rem; box-sizing: border-box; overflow: hidden; }
+
+    /* ─── Typography ────────────────────────────────────────── */
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      margin: 0;
+      text-shadow: none;
+    }
+    .reveal h1 { font-size: 5em; }
+    .reveal h2 { font-size: 1.7em; }
+    .reveal h3 { font-size: 1.2em; font-weight: 600; color: var(--cyan); }
+
+    .reveal p, .reveal li, .reveal td {
+      font-family: 'Source Serif 4', serif;
+      color: var(--text);
+      line-height: 1.35;
+      font-size: 0.75em;
+    }
+
+    .reveal .panel p, .reveal .panel li,
+    .reveal .callout p, .reveal .callout li,
+    .reveal .compare p, .reveal .compare li {
+      font-size: 0.80em;
+      line-height: 1.3;
+    }
+
+    .reveal code, .reveal pre {
+      font-family: 'Fira Code', monospace;
+    }
+
+    .reveal strong { color: var(--cyan); font-weight: 600; }
+    .reveal em { color: var(--text); font-style: italic; }
+
+    /* ─── Links ─────────────────────────────────────────────── */
+    .reveal a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(170,255,0,0.3);
+      transition: border-color .2s;
+    }
+    .reveal a:hover { border-bottom-color: var(--cyan); }
+
+    /* ─── Lists ─────────────────────────────────────────────── */
+    .reveal ul { list-style: none; padding-left: 0; }
+    .reveal ul li {
+      padding-left: 1.4em;
+      position: relative;
+      margin-bottom: 0.3em;
+    }
+    .reveal ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-size: 0.85em;
+      top: 0.08em;
+    }
+
+    /* ─── Code blocks ───────────────────────────────────────── */
+    .reveal pre {
+      width: 100%;
+      margin: 0;
+      box-shadow: none;
+      background: transparent;
+      border: none;
+    }
+
+    .codeblock {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .codeblock-header {
+      background: var(--panel2);
+      padding: 0.4rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .codeblock-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .codeblock pre {
+      padding: 0.7rem 1rem;
+      font-size: 0.62em;
+      line-height: 1.65;
+      color: var(--cyan);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .codeblock pre code {
+      background: transparent; border: none; padding: 0;
+      color: inherit; white-space: pre-wrap !important;
+      overflow-wrap: break-word !important;
+      max-height: none !important; overflow: visible !important;
+    }
+
+    /* ─── Inline code ───────────────────────────────────────── */
+    .reveal p code, .reveal li code, .reveal td code {
+      font-size: 0.85em;
+      padding: 0.1em 0.4em;
+      background: rgba(170,255,0,0.1);
+      border: 1px solid rgba(170,255,0,0.2);
+      border-radius: 3px;
+      color: var(--cyan);
+    }
+
+    /* ─── Layout helpers ────────────────────────────────────── */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .cols-2 > *, .cols-3 > * { min-width: 0; }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* ─── Panels / cards ────────────────────────────────────── */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+    }
+
+    .panel-cyan  { border-left: 3px solid var(--cyan); }
+    .panel-amber { border-left: 3px solid var(--amber); }
+    .panel-red   { border-left: 3px solid var(--red); }
+
+    .panel-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.58em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ─── Accent line / tag ─────────────────────────────────── */
+    .accent-line {
+      width: 2.5rem; height: 3px;
+      background: var(--cyan);
+      border-radius: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.55em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ─── Callout ───────────────────────────────────────────── */
+    .callout {
+      background: rgba(170,255,0,0.05);
+      border: 1px solid rgba(170,255,0,0.25);
+      border-radius: 5px;
+      padding: 0.5rem 0.8rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.82em;
+      color: var(--text);
+      margin-top: 0.6rem;
+    }
+
+    .callout-amber {
+      background: rgba(255,176,32,0.06);
+      border-color: rgba(255,176,32,0.3);
+    }
+
+    /* ─── File tree ─────────────────────────────────────────── */
+    .file-tree {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68em;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.6rem 0.9rem;
+      line-height: 1.65;
+    }
+
+    .ft-dir  { color: var(--cyan); }
+    .ft-file { color: var(--text); }
+    .ft-cmnt { color: var(--muted); font-style: italic; }
+    .ft-arr  { color: var(--amber); }
+
+    /* ─── Badge ─────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.5em;
+      padding: 0.15em 0.55em;
+      border-radius: 3px;
+      background: rgba(255,176,32,0.15);
+      color: var(--amber);
+      border: 1px solid rgba(255,176,32,0.35);
+      vertical-align: middle;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Flow / lifecycle ──────────────────────────────────── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: nowrap;
+      margin: 1.25rem 0;
+    }
+
+    .flow-step {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65em;
+      padding: 0.5em 0.9em;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .flow-step.active {
+      background: rgba(170,255,0,0.12);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .flow-arrow {
+      font-family: 'Fira Code', monospace;
+      color: var(--muted);
+      padding: 0 0.6em;
+      font-size: 0.9em;
+    }
+
+    /* ─── Numbered steps ────────────────────────────────────── */
+    .step {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-n {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.75em;
+      min-width: 1.5em; height: 1.5em;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    .step-body { flex: 1; font-size: 0.84em; }
+    .step-body strong { color: var(--cyan); }
+
+    /* ─── Table ─────────────────────────────────────────────── */
+    .reveal table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.82em;
+    }
+
+    .reveal table th {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8em;
+      font-weight: 500;
+      color: var(--cyan);
+      background: var(--panel2);
+      padding: 0.7rem 1rem;
+      text-align: left;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reveal table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid rgba(170,255,0,0.06);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .reveal table tr:last-child td { border-bottom: none; }
+    .reveal table td:first-child { color: var(--cyan); }
+
+    /* ─── Progress & controls ───────────────────────────────── */
+    .reveal .progress { color: var(--cyan); height: 2px; }
+    .reveal .slide-number {
+      font-family: 'Fira Code', monospace;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.5em;
+    }
+
+    /* ─── Resource list ─────────────────────────────────────── */
+    .res-cat {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.55em;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0.2rem 0 0.15rem;
+      display: block;
+    }
+
+    .res-list { list-style: none; padding: 0; }
+    .reveal .res-list li { font-size: 0.65em; margin-bottom: 0.2em; padding: 0; }
+    .reveal .res-list li::before { content: none; }
+
+    /* ─── Comparison boxes ──────────────────────────────────── */
+    .compare {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .compare.bad  { border-left: 3px solid var(--red); }
+    .compare.good { border-left: 3px solid var(--cyan); }
+
+    /* ─── Inline label ──────────────────────────────────────── */
+    .label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.58em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .label.bad  { color: var(--red); }
+    .label.good { color: var(--cyan); }
+
+    /* ─── Title slide decorative SVG ──────────────────────── */
+    .title-deco {
+      position: absolute;
+      right: -120px;
+      top: -80px;
+      width: 520px; height: 520px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* ─── Section divider variant ───────────────────────────── */
+    .section-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.6em;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ─── Highlight inline ──────────────────────────────────── */
+    mark {
+      background: rgba(170,255,0,0.15);
+      color: var(--cyan);
+      padding: 0.05em 0.3em;
+      border-radius: 3px;
+    }
+
+    mark.amber {
+      background: rgba(255,176,32,0.15);
+      color: var(--amber);
+    }
+
+    /* ─── Title slide meta ──────────────────────────────────── */
+    .title-meta {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.6em;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .title-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .title-stats span {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.55em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    .title-stats span::before {
+      content: '▸';
+      color: var(--cyan);
+    }
+
+    /* ─── Closing glow on big text ──────────────────────────── */
+    .glow {
+      color: var(--cyan);
+      text-shadow: 0 0 40px rgba(170,255,0,0.4);
+    }
+
+    /* ─── Subtle block quote ────────────────────────────────── */
+    blockquote {
+      margin: 0;
+      padding: 0.8rem 1.1rem;
+      background: var(--panel2);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 5px 5px 0;
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+
+    /* ─── Bottom accent bar ─────────────────────────────────── */
+    .reveal .slide-number-a { display: none; }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      z-index: 9999;
+      opacity: 0.45;
+    }
+
+    /* ─── Filepath badge ──────────────────────────────────── */
+    .filepath {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68em;
+      color: var(--amber);
+      background: rgba(255,176,32,0.07);
+      border: 1px solid rgba(255,176,32,0.2);
+      padding: 0.2em 0.55em;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.4em;
+    }
+    .filepath.green {
+      color: var(--cyan);
+      background: rgba(170,255,0,0.06);
+      border-color: rgba(170,255,0,0.2);
+    }
+
+    /* ─── Lightning bolt decorations ───────────────────────── */
+    .bolt-bg {
+      position: absolute;
+      font-size: 18em;
+      opacity: 0.03;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      z-index: 0;
+    }
+    .bolt-bg.amber { opacity: 0.035; }
+
+    .bolt-sm {
+      font-size: 0.85em;
+      opacity: 0.65;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .bolt-sm.cyan  { color: var(--cyan); }
+    .bolt-sm.amber { color: var(--amber); }
+
+    .bolt-corner {
+      position: absolute;
+      font-size: 6em;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* ─── Terminal embed ──────────────────────────────────────── */
+    .terminal-label {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 2rem;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .terminal-label-text {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.5em;
+      color: var(--cyan);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: rgba(6,10,18,0.8);
+      padding: 0.3em 0.8em;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .terminal-overlay {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(6,10,18,0.88);
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      z-index: 10;
+      max-width: 40%;
+      pointer-events: none;
+    }
+
+    .terminal-overlay h3 {
+      font-size: 0.9em;
+      margin: 0 0 0.3rem 0;
+      color: var(--cyan);
+    }
+
+    .terminal-overlay p {
+      font-size: 0.65em;
+      margin: 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="bottom-bar"></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════════════════════════════════════════════════════════
+  TITLE
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <div style="position:relative;">
+
+    <span class="bolt-bg" style="right:-60px; top:-40px; color:var(--cyan);">⚡</span>
+
+    <svg class="title-deco" viewBox="0 0 520 520" fill="none">
+      <circle cx="260" cy="260" r="230" stroke="#AAFF00" stroke-width="0.8"/>
+      <circle cx="260" cy="260" r="170" stroke="#AAFF00" stroke-width="0.8"/>
+      <circle cx="260" cy="260" r="110" stroke="#AAFF00" stroke-width="0.8"/>
+      <circle cx="260" cy="260" r="50"  stroke="#AAFF00" stroke-width="0.8"/>
+      <line x1="30"  y1="260" x2="490" y2="260" stroke="#AAFF00" stroke-width="0.5"/>
+      <line x1="260" y1="30"  x2="260" y2="490" stroke="#AAFF00" stroke-width="0.5"/>
+      <line x1="97"  y1="97"  x2="423" y2="423" stroke="#AAFF00" stroke-width="0.4"/>
+      <line x1="423" y1="97"  x2="97"  y2="423" stroke="#AAFF00" stroke-width="0.4"/>
+      <circle cx="260" cy="260" r="9" fill="#AAFF00"/>
+      <circle cx="260" cy="90"  r="4" fill="#AAFF00"/>
+      <circle cx="260" cy="430" r="4" fill="#AAFF00"/>
+      <circle cx="90"  cy="260" r="4" fill="#AAFF00"/>
+      <circle cx="430" cy="260" r="4" fill="#AAFF00"/>
+    </svg>
+
+    <div class="title-meta">
+      Electric Citizen Team &nbsp;&middot;&nbsp; 15 min &nbsp;&middot;&nbsp; 2026
+    </div>
+
+    <h1 style="font-size: 5.5em; line-height:0.9; margin-bottom:0.2em;">
+      Skills<br><span class="glow">101 <span style="font-size:0.55em; opacity:0.6;">⚡</span></span>
+    </h1>
+
+    <p style="font-family:'Source Serif 4',serif; font-size:0.95em; color:var(--muted); max-width:540px; margin-top:0.5rem; margin-bottom:0; font-style:italic;">
+      Building, installing, and using Claude Code skills to transform how you work.
+    </p>
+
+    <div class="title-stats">
+      <span>18 slides</span>
+      <span>~18 minutes</span>
+      <span>Press <mark>Space</mark> to advance</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {001} QUICK RECAP: CLAUDE 101
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-corner" style="right:2rem; top:1.5rem; color:var(--amber);">⚡</span>
+  <span class="slide-tag">{001}</span>
+  <div class="accent-line"></div>
+  <h2>Quick Recap: Claude 101 <span class="bolt-sm cyan">⚡</span></h2>
+
+  <div style="margin-top:1.5rem;">
+    <p style="font-size:0.9em; line-height:1.5;">The point of these talks is to build the foundation for developing the <strong>expert AI skills</strong> you will need for your career.</p>
+    <p style="font-size:0.82em; color:var(--muted); margin-top:0.4rem; line-height:1.45;">The developers who invest now will thrive — those who wait will find themselves playing catch-up.</p>
+
+    <div class="cols-2" style="margin-top:1.2rem; gap:1.5rem;">
+      <div class="panel panel-cyan">
+        <div class="panel-label" style="color:var(--cyan);">Check-in</div>
+        <ul>
+          <li>Has everybody installed Claude?</li>
+          <li>Any questions from Claude 101?</li>
+          <li>Any feedback or things to revisit?</li>
+        </ul>
+      </div>
+
+      <div class="panel panel-amber">
+        <div class="panel-label" style="color:var(--amber);">What We Covered</div>
+        <ul>
+          <li>What Claude Code is</li>
+          <li>How to install and configure it</li>
+          <li>Basic prompting and workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  SKILLS ARE FUNDAMENTAL
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="right:-60px; top:50%; transform:translateY(-50%); color:var(--cyan);">⚡</span>
+
+  <div style="height:100%; display:flex; flex-direction:column; justify-content:center; padding:2rem 0;">
+    <span class="slide-tag">{002}</span>
+    <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1rem;">On the journey to Level 5</div>
+
+    <div style="font-family:'Rajdhani',sans-serif; font-size:3.8em; font-weight:700; line-height:1.05; color:var(--text); max-width:820px;">
+      Learn skills <span style="color:var(--cyan);">first</span>.
+    </div>
+
+    <div style="margin-top:1rem; width:3rem; height:2px; background:var(--amber);"></div>
+    <p style="margin-top:0.6rem; color:var(--muted); font-size:0.95em; max-width:600px; font-style:italic;">
+      Before advanced prompting. Before memory. Before hooks.<br>Skills are how Claude stops being a tool and starts being <em style="color:var(--text);">yours</em>.
+    </p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {003} WHAT IS A SKILL?
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="slide-tag">{003}</span>
+  <div class="accent-line"></div>
+  <h2>What Is a Skill? <span class="bolt-sm cyan">⚡</span></h2>
+
+  <div class="cols-2" style="margin-top:0.6rem; align-items:start;">
+    <div>
+      <p>A <strong>skill</strong> is a folder of instructions you give to Claude that teaches it how to do a specific, repeatable task — <em>your way</em>. Write it once as a <code>SKILL.md</code> and Claude just knows.</p>
+
+      <div class="callout" style="margin-top:0.6rem;">
+        <strong>The only required file</strong> is <code>SKILL.md</code> — a YAML header with name + description, followed by plain markdown. No code required.
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.55em; color:var(--muted); letter-spacing:0.1em; margin-bottom:0.5rem; text-transform:uppercase;">Anatomy of a Skill</div>
+      <div class="file-tree">
+        <div><span class="ft-dir">my-skill/</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&boxvr;&nbsp;<span class="ft-file">SKILL.md</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-cmnt">&larr; required</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&boxvr;&nbsp;<span class="ft-dir">scripts/</span>&nbsp;&nbsp;&nbsp;<span class="ft-cmnt">&larr; optional</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&boxvr;&nbsp;<span class="ft-dir">references/</span><span class="ft-cmnt">&larr; optional</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&boxur;&nbsp;<span class="ft-dir">assets/</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-cmnt">&larr; optional</span></div>
+      </div>
+
+      <div class="codeblock" style="margin-top:0.5rem;">
+        <div class="codeblock-header">
+          <div class="codeblock-dot" style="background:#FF4D4D;"></div>
+          <div class="codeblock-dot" style="background:#FFB020;"></div>
+          <div class="codeblock-dot" style="background:#AAFF00;"></div>
+          <span style="font-family:'Fira Code',monospace; font-size:0.6em; color:var(--muted); margin-left:0.5em;">SKILL.md</span>
+        </div>
+        <pre style="font-size:0.5em; line-height:1.5;"><code>---
+name: my-skill
+description: |
+  Use this skill when...
+---
+
+# Instructions in plain markdown</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {004} WHY USE SKILLS?
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg amber" style="right:-80px; bottom:-60px; color:var(--amber);">⚡</span>
+  <span class="slide-tag">{004}</span>
+  <div class="accent-line"></div>
+  <h2>Why Use Skills? <span class="bolt-sm amber">⚡</span></h2>
+
+  <div class="cols-2" style="margin-top:0.6rem; align-items:stretch;">
+    <div class="compare bad">
+      <span class="label bad">✗ Without Skills</span>
+      <p>You repeat yourself. Every session you re-explain your deploy process, conventions, workflow.</p>
+      <p style="margin-top:0.4rem; color:var(--muted);">Claude is capable — but has <strong style="color:var(--red);">no memory</strong> of how <em>you</em> work.</p>
+    </div>
+    <div class="compare good">
+      <span class="label good">✓ With Skills</span>
+      <p>Claude already knows your tools, patterns, and preferences — full context, no explanation needed.</p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.8rem; margin-top:0.7rem;">
+    <div class="panel panel-cyan" style="padding:0.55rem 0.8rem; text-align:center;">
+      <div style="font-size:1.4em;">🔁</div>
+      <strong style="font-size:0.78em; display:block; margin-top:0.2rem;">Consistency</strong>
+      <p style="color:var(--muted); font-size:0.62em; margin-top:0.15rem; line-height:1.3;">Same process, every session</p>
+    </div>
+    <div class="panel panel-cyan" style="padding:0.55rem 0.8rem; text-align:center;">
+      <div style="font-size:1.4em;">⚡</div>
+      <strong style="font-size:0.78em; display:block; margin-top:0.2rem;">Speed</strong>
+      <p style="color:var(--muted); font-size:0.62em; margin-top:0.15rem; line-height:1.3;">Skip setup, get to the work</p>
+    </div>
+    <div class="panel panel-cyan" style="padding:0.55rem 0.8rem; text-align:center;">
+      <div style="font-size:1.4em;">🧠</div>
+      <strong style="font-size:0.78em; display:block; margin-top:0.2rem;">Team Knowledge</strong>
+      <p style="color:var(--muted); font-size:0.62em; margin-top:0.15rem; line-height:1.3;">Hard-won patterns, reusable</p>
+    </div>
+    <div class="panel panel-cyan" style="padding:0.55rem 0.8rem; text-align:center;">
+      <div style="font-size:1.4em;">🚀</div>
+      <strong style="font-size:0.78em; display:block; margin-top:0.2rem;">Onboarding</strong>
+      <p style="color:var(--muted); font-size:0.62em; margin-top:0.15rem; line-height:1.3;">Expert guidance immediately</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {005} GLOBAL VS LOCAL
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="slide-tag" style="margin-bottom:0.2rem;">{005}</span>
+  <div class="accent-line" style="margin-bottom:0.4rem;"></div>
+  <h2 style="margin-bottom:0;">Global vs. Local Skills</h2>
+  <span class="bolt-corner" style="right:2rem; top:1.5rem; color:var(--cyan);">⚡</span>
+
+  <div class="cols-2" style="margin-top:0.5rem; align-items:start;">
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.6em; color:var(--cyan); letter-spacing:0.1em; margin-bottom:0.5rem; text-transform:uppercase;">🌐 Global</div>
+      <div class="file-tree" style="font-size:0.65em; padding:0.5rem 0.9rem;">~/.claude/skills/</div>
+      <p style="margin-top:0.5rem;">Available in <strong>every project</strong> on your machine.</p>
+      <ul style="margin-top:0.3rem;">
+        <li>Tools you use everywhere (Terminus, DDEV, Git)</li>
+        <li>Personal productivity commands</li>
+        <li>Company-wide shared skills</li>
+      </ul>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.6em; color:var(--amber); letter-spacing:0.1em; margin-bottom:0.5rem; text-transform:uppercase;">📁 Local</div>
+      <div class="file-tree" style="font-size:0.65em; padding:0.5rem 0.9rem;">.claude/skills/ &nbsp;<span class="ft-cmnt">&larr; inside project repo</span></div>
+      <p style="margin-top:0.5rem;">Only active in <strong>that specific project</strong>.</p>
+      <ul style="margin-top:0.3rem;">
+        <li>Project-specific deploy procedures</li>
+        <li>Site-specific conventions or patterns</li>
+        <li>Anything wrong or confusing in another project</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-amber" style="margin-top:0.9rem;">
+    <strong style="color:var(--amber);">Rule of thumb:</strong>
+    If you'd use it in more than one project &rarr; <mark>global</mark>.
+    If it's tightly coupled to one codebase &rarr; <mark class="amber">local</mark>.
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {006} HOW SKILLS ARE INVOKED
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="slide-tag">{006}</span>
+  <div class="accent-line"></div>
+  <h2>How Skills Are Invoked <span class="bolt-sm cyan">⚡</span></h2>
+  <span class="bolt-bg" style="left:50%; top:50%; transform:translate(-50%,-50%); color:var(--amber);">⚡</span>
+
+  <div class="cols-2" style="margin-top:1.4rem; gap:2.25rem; align-items:start;">
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">1 — Explicit (Slash Commands)</div>
+      <p>Type the skill name with a <code>/</code> prefix:</p>
+      <div class="codeblock" style="margin-top:0.75rem;">
+        <div class="codeblock-header">
+          <div class="codeblock-dot" style="background:#FF4D4D;"></div>
+          <div class="codeblock-dot" style="background:#FFB020;"></div>
+          <div class="codeblock-dot" style="background:#AAFF00;"></div>
+        </div>
+        <pre><code>/terminus deploy test
+/hub note DEV "look into this later"
+/skill-creator</code></pre>
+      </div>
+      <p style="color:var(--muted); margin-top:0.75rem; font-size:0.82em;">Direct, intentional invocation. You decide when.</p>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">2 — Automatic (By Claude)</div>
+      <p>Claude reads the <code>description</code> field of every active skill and decides whether a skill is relevant to your request.</p>
+      <p style="margin-top:0.65rem; color:var(--muted);">Say <em>"deploy to live"</em> in a Pantheon project &rarr; the <code>terminus</code> skill fires automatically. No slash command needed.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {007} REAL-WORLD EXAMPLE: INSTALLED SKILLS
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-corner" style="right:2rem; bottom:1.5rem; color:var(--cyan);">⚡</span>
+  <span class="slide-tag">{007}</span>
+  <div class="accent-line"></div>
+  <h2>In Practice: <span style="color:var(--cyan);">~/.claude/skills/</span></h2>
+  <p style="color:var(--muted); margin-bottom:1.1rem;">21 global skills currently active across every project.</p>
+
+  <div class="cols-3" style="gap:1rem;">
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.52em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Drupal</div>
+      <div class="file-tree" style="font-size:0.62em; line-height:1.65;">
+        <div><span class="ft-file" style="color:var(--cyan);">drupal-update</span></div>
+        <div><span class="ft-file" style="color:var(--cyan);">drupal-create-domain</span></div>
+        <div><span class="ft-file" style="color:var(--cyan);">drupal-terminus</span></div>
+        <div><span class="ft-file">drupal-ddev</span></div>
+        <div><span class="ft-file">drupal-config-mgmt</span></div>
+        <div><span class="ft-file">drupal-contrib-mgmt</span></div>
+        <div><span class="ft-file">drupal-at-your-fingertips</span></div>
+        <div><span class="ft-file">drupal-claude-skills</span></div>
+        <div><span class="ft-file">ivangrynenko-cursorrules-drupal</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.52em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Frontend</div>
+      <div class="file-tree" style="font-size:0.62em; line-height:1.65;">
+        <div><span class="ft-file">frontend-design</span></div>
+        <div><span class="ft-file">react-best-practices</span></div>
+        <div><span class="ft-file">web-design-guidelines</span></div>
+        <div><span class="ft-file">html</span></div>
+        <div><span class="ft-file" style="color:#FF5FA0;">scss-best-practices</span></div>
+        <div><span class="ft-file">pdf</span></div>
+      </div>
+
+      <div style="font-family:'Fira Code',monospace; font-size:0.52em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; margin-top:0.85rem;">Productivity</div>
+      <div class="file-tree" style="font-size:0.62em; line-height:1.65;">
+        <div><span class="ft-file" style="color:var(--cyan);">/hub</span></div>
+        <div><span class="ft-file" style="color:var(--cyan);">/ds</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.52em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Meta / Tools</div>
+      <div class="file-tree" style="font-size:0.62em; line-height:1.65;">
+        <div><span class="ft-file">terminus</span></div>
+        <div><span class="ft-file">skill-creator</span></div>
+        <div><span class="ft-file" style="color:var(--cyan);">/install-skill</span></div>
+        <div><span class="ft-file">find-skills</span></div>
+        <div><span class="ft-file" style="color:var(--cyan);">slides</span> <span class="ft-cmnt">&larr; this deck</span></div>
+      </div>
+
+      <div class="callout" style="margin-top:0.85rem; font-size:0.78em;">
+        All global. Available in <strong>every project</strong>, always.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {008} SKILLS REGISTRY
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="left:-80px; bottom:-60px; color:var(--amber);">⚡</span>
+  <span class="slide-tag">{008}</span>
+  <div class="accent-line"></div>
+  <h2>EC Skills Registry &nbsp;<a href="https://www.notion.so/165226afc5f24909bf2ab33f4f1a3660" style="font-size:0.45em; font-family:'Fira Code',monospace; font-weight:400; letter-spacing:0.05em; border-bottom:none; opacity:0.6;">&nearr; notion</a></h2>
+  <p style="color:var(--muted); margin-bottom:0.6rem; font-size:0.75em;">Automated Notion database for tracking team skills.</p>
+
+  <div style="background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.5); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+
+    <div style="background:#f7f7f5; padding:0.3rem 1rem; display:flex; align-items:center; gap:0.75rem; border-bottom:1px solid #e8e8e5;">
+      <span style="font-size:0.65em; color:#9b9b97; letter-spacing:0.03em;">⚡ Claude Skills Registry</span>
+      <span style="margin-left:auto; font-size:0.6em; color:#b0b0ac;">Filter &nbsp; Sort &nbsp; &middot;&middot;&middot;</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; background:#f7f7f5; border-bottom:1px solid #e8e8e5; padding:0.18rem 1rem; gap:1rem;">
+      <div style="font-size:0.6em; font-weight:600; color:#9b9b97; text-transform:uppercase; letter-spacing:0.06em;">Skill Name</div>
+      <div style="font-size:0.6em; font-weight:600; color:#9b9b97; text-transform:uppercase; letter-spacing:0.06em;">Category</div>
+      <div style="font-size:0.6em; font-weight:600; color:#9b9b97; text-transform:uppercase; letter-spacing:0.06em;">Status</div>
+      <div style="font-size:0.6em; font-weight:600; color:#9b9b97; text-transform:uppercase; letter-spacing:0.06em;">Scope</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">terminus</div>
+      <div><span style="font-size:0.62em; background:#fdecc8; color:#c77b0a; padding:0.15em 0.5em; border-radius:3px;">DevOps</span></div>
+      <div><span style="font-size:0.62em; background:#d3f5e1; color:#1e7e45; padding:0.15em 0.5em; border-radius:3px;">● Recommended</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center; background:#fafaf8;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">skill-creator</div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Productivity</span></div>
+      <div><span style="font-size:0.62em; background:#d3f5e1; color:#1e7e45; padding:0.15em 0.5em; border-radius:3px;">● Recommended</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">frontend-design</div>
+      <div><span style="font-size:0.62em; background:#e8d5f5; color:#6b3b9e; padding:0.15em 0.5em; border-radius:3px;">Code Quality</span></div>
+      <div><span style="font-size:0.62em; background:#d3f5e1; color:#1e7e45; padding:0.15em 0.5em; border-radius:3px;">● Recommended</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center; background:#fafaf8;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">hub</div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Productivity</span></div>
+      <div><span style="font-size:0.62em; background:#d3f5e1; color:#1e7e45; padding:0.15em 0.5em; border-radius:3px;">● Recommended</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">drupal-ddev</div>
+      <div><span style="font-size:0.62em; background:#fdecc8; color:#c77b0a; padding:0.15em 0.5em; border-radius:3px;">DevOps</span></div>
+      <div><span style="font-size:0.62em; background:#d3f5e1; color:#1e7e45; padding:0.15em 0.5em; border-radius:3px;">● Recommended</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1.4fr 1.2fr 0.9fr; padding:0.18rem 1rem; gap:1rem; border-bottom:1px solid #f0f0ec; align-items:center; background:#fafaf8;">
+      <div style="font-size:0.72em; color:#1a1a1a; font-weight:500;">scss-best-practices 💅</div>
+      <div><span style="font-size:0.62em; background:#e8d5f5; color:#6b3b9e; padding:0.15em 0.5em; border-radius:3px;">Code Quality</span></div>
+      <div><span style="font-size:0.62em; background:#fff3cd; color:#a06b00; padding:0.15em 0.5em; border-radius:3px;">◐ Under Review</span></div>
+      <div><span style="font-size:0.62em; background:#dce9f8; color:#2b6cb0; padding:0.15em 0.5em; border-radius:3px;">Global</span></div>
+    </div>
+
+    <div style="padding:0.4rem 1rem; background:#f7f7f5; border-top:1px solid #e8e8e5;">
+      <span style="font-size:0.6em; color:#b0b0ac;">+ 14 more entries</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {009} CREATING FROM A HARD SESSION
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg amber" style="right:-60px; top:-40px; color:var(--amber);">⚡</span>
+  <span class="slide-tag">{009}</span>
+  <div class="accent-line"></div>
+  <h2>Turn Your Hard Work Into Skills <span class="bolt-sm cyan">⚡</span></h2>
+
+  <div class="cols-2" style="margin-top:0.5rem; gap:2rem; align-items:start;">
+    <div>
+      <div class="panel panel-cyan" style="margin-bottom:0.85rem;">
+        <div class="panel-label" style="color:var(--cyan);">How to Capture It</div>
+        <p style="font-size:0.85em;">2 hours messing with Domain Access, custom module requirements, endless testing and verification. Never re-explain it. At the end, just say:</p>
+        <div class="codeblock" style="margin-top:0.6rem;">
+          <pre><code>"Turn this into a skill"</code></pre>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:0.5rem; text-align:center;">
+        <span style="font-size:1.1em; display:block; margin-bottom:0.2rem;">&#8593;</span>
+        <p style="margin:0; font-size:0.82em;">Now everybody on the team can add a new domain to a Domain Access site.</p>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem;">Good Skill Candidates</div>
+      <ul>
+        <li>Something you'll do <strong>more than twice</strong></li>
+        <li>A multi-step process with a <strong>specific order</strong></li>
+        <li>Requires knowing your <strong>tools/environment</strong></li>
+        <li>Workflows where <strong>mistakes are costly</strong></li>
+      </ul>
+      <blockquote style="margin-top:0.4rem; font-size:0.82em;">
+        If you had to think hard to figure it out — capture it.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {010} USING CLAUDE TO WORK WITH SKILLS
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="right:-40px; top:-20px; color:var(--cyan);">⚡</span>
+  <span class="slide-tag">{010}</span>
+  <div class="accent-line"></div>
+  <h2>Claude + Skills <span class="bolt-sm cyan">⚡</span></h2>
+  <p style="color:var(--muted);">Claude helps at <em>every stage</em> — not just execution.</p>
+
+  <div class="cols-2" style="margin-top:0.75rem; gap:1.5rem; align-items:start;">
+    <div>
+      <div class="panel panel-cyan" style="margin-bottom:0.6rem;">
+        <div class="panel-label" style="color:var(--cyan);">Discover</div>
+        <div class="codeblock">
+          <pre><code>"Is there a skill for Pantheon?"
+"Find me a skill for PDFs"</code></pre>
+        </div>
+      </div>
+
+      <div class="panel panel-cyan">
+        <div class="panel-label" style="color:var(--cyan);">Improve</div>
+        <div class="codeblock">
+          <pre><code>"terminus: improve multidevs"</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel panel-cyan" style="margin-bottom:0.6rem;">
+        <div class="panel-label" style="color:var(--cyan);">Create</div>
+        <div class="codeblock">
+          <pre><code>/skill-creator</code></pre>
+        </div>
+      </div>
+
+      <div class="panel panel-cyan">
+        <div class="panel-label" style="color:var(--cyan);">Debug</div>
+        <div class="codeblock">
+          <pre><code>"Why isn't my skill firing?"
+"Review my SKILL.md"</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    The <code>/skill-creator</code> skill guides you through building, testing, and iterating — runs evaluations and measures trigger accuracy.
+  </div>
+</section>
+
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {011} THIRD-PARTY SKILLS
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="slide-tag">{011}</span>
+  <div class="accent-line"></div>
+  <h2>Third-Party Skills <span class="bolt-sm amber">⚡</span></h2>
+  <span class="bolt-corner" style="right:2rem; bottom:1.5rem; color:var(--amber);">⚡</span>
+  <p style="color:var(--muted);">A growing ecosystem — adopt, override, and layer community skills.</p>
+
+  <div class="cols-2" style="margin-top:0.5rem; gap:1.5rem; align-items:start;">
+    <div>
+      <div class="panel panel-cyan" style="margin-bottom:0.6rem;">
+        <div class="panel-label" style="color:var(--cyan);">Install</div>
+        <div class="codeblock">
+          <pre style="padding:0.3rem 0.7rem; font-size:0.45em;"><code>/find-skills
+/install-skill https://github.com/org/skills-repo
+</code></pre>
+        </div>
+        <p style="color:var(--muted); margin-top:0.4rem; font-size:0.78em;">Browse skills at <a href="https://skills.sh">skills.sh</a>, then install with <code>/install-skill</code>.</p>
+      </div>
+
+      <div class="panel panel-amber">
+        <div class="panel-label" style="color:var(--amber);">Override</div>
+        <ul style="font-size:0.84em; margin:0;">
+          <li>Copy, rename, modify freely</li>
+          <li>Your version takes precedence</li>
+          <li>Note upstream source for updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel panel-cyan" style="margin-bottom:0.5rem;">
+        <div class="panel-label" style="color:var(--cyan);">Layer</div>
+        <p>Local skills extend global ones:</p>
+        <ul style="margin-top:0.5rem;">
+          <li style="font-size:0.82em;">Global <code>terminus</code> &rarr; general Pantheon deploys</li>
+          <li style="font-size:0.82em; margin-top:0.35em;">Local <code>csbweb-deploy</code> &rarr; site-specific steps on top</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>Key principle:</strong> Skills are just markdown files — read, copy, fork, and modify freely.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {012} INSTALL-SKILL
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="right:-60px; bottom:-80px; color:var(--cyan);">⚡</span>
+  <span class="slide-tag">{012}</span>
+  <div class="accent-line"></div>
+  <h2>BETA: The <code style="font-size:0.75em;">/install-skill</code> Skill</h2>
+  <p style="color:var(--muted); margin-top:0.1rem; margin-bottom:0;">A meta-skill for installing other skills.</p>
+
+  <div class="codeblock" style="margin-top:0.4rem;">
+    <div class="codeblock-header">
+      <div class="codeblock-dot" style="background:#FF4D4D;"></div>
+      <div class="codeblock-dot" style="background:#FFB020;"></div>
+      <div class="codeblock-dot" style="background:#AAFF00;"></div>
+      <span style="font-family:'Fira Code',monospace; font-size:0.6em; color:var(--muted); margin-left:0.5em;">terminal</span>
+    </div>
+    <pre style="padding:0.35rem 0.8rem;"><code>/install-skill https://github.com/some-org/skills-repo
+/install-skill https://github.com/some-org/skills-repo skill-name</code></pre>
+  </div>
+
+  <div class="cols-2" style="margin-top:0.4rem; gap:2rem; align-items:start;">
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem;">What It Does</div>
+      <ol style="font-size:0.84em; margin:0; padding-left:1.4em; line-height:1.4;">
+        <li>Clones or pulls the repo into <code>~/skills/</code></li>
+        <li>Finds all skills (folders with <code>SKILL.md</code>)</li>
+        <li>Symlinks into <code>~/.claude/skills/</code> or <code>.claude/skills/</code></li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="callout">
+        <strong>Why symlinks?</strong><br>
+        Re-run <code>/install-skill</code> to update — it does a <code>git pull</code> and all symlinks reflect the latest immediately.
+      </div>
+      <p style="margin-top:0.4rem; font-size:0.82em; color:var(--muted);">
+        Source: <a href="https://github.com/electriccitizen/install-skill">electriccitizen/install-skill</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {013} EC SKILLS ARCHITECTURE
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="slide-tag">{013}</span>
+  <div class="accent-line"></div>
+  <h2>EC Skills Architecture <span class="bolt-sm cyan">⚡</span></h2>
+  <p style="color:var(--muted);">We manage skills in two places — source repos and what Claude actually loads.</p>
+
+  <div class="cols-2" style="margin-top:0.75rem; gap:2rem; align-items:start;">
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.4rem;">Source of Truth</div>
+      <div class="file-tree" style="font-size:0.62em;">
+        <div><span class="ft-dir">~/skills/</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-dir">anthropics-skills/</span> <span class="ft-cmnt">&larr; official</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-dir">drupal-claude-skills/</span> <span class="ft-cmnt">&larr; community</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-dir">broeker-skills/</span> <span class="ft-cmnt">&larr; custom</span></div>
+        <div>&boxur;&nbsp;<span class="ft-dir">install-skill/</span> <span class="ft-cmnt">&larr; utility</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:'Fira Code',monospace; font-size:0.58em; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.4rem;">What Claude Sees (Symlinks)</div>
+      <div class="file-tree" style="font-size:0.62em;">
+        <div><span class="ft-dir">~/.claude/skills/</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-file">terminus</span> <span class="ft-arr">&rarr;</span> <span class="ft-cmnt">broeker-skills/terminus</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-file">hub</span> <span class="ft-arr">&rarr;</span> <span class="ft-cmnt">broeker-skills/hub</span></div>
+        <div>&boxvr;&nbsp;<span class="ft-file">drupal-ddev</span> <span class="ft-arr">&rarr;</span> <span class="ft-cmnt">drupal-claude-skills/...</span></div>
+        <div>&boxur;&nbsp;<span class="ft-file">...</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-amber" style="margin-top:0.5rem;">
+    <strong style="color:var(--amber);">Coming soon:</strong> <code>electriccitizen/skills</code> — a shared team monorepo organized by category <em>(drupal/, frontend/, shared/)</em> where anyone on the team can contribute and install. <span class="badge">COMING SOON</span>
+  </div>
+</section>
+
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+  HOMEWORK
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="right:-80px; top:50%; transform:translateY(-50%); color:var(--cyan);">⚡</span>
+
+  <div style="height:100%; display:flex; flex-direction:column; justify-content:center; padding:1.5rem 0;">
+    <span class="slide-tag">{014}</span>
+    <div class="accent-line"></div>
+    <h2 style="margin-bottom:0.2rem;">Your Assignment <span class="bolt-sm amber">⚡</span></h2>
+    <p style="color:var(--muted); font-style:italic; margin-bottom:1.2rem;">One week. Three goals. No excuses.</p>
+
+    <div class="cols-3" style="gap:1.5rem;">
+      <div class="panel panel-cyan" style="text-align:center; padding:1rem;">
+        <div style="font-size:2.2em; margin-bottom:0.3rem;">5+</div>
+        <strong style="font-size:0.9em; display:block; margin-bottom:0.4rem;">Install Skills</strong>
+        <p style="color:var(--muted); font-size:0.78em; line-height:1.35;">Use <code>/install-skill</code> to add at least 5 skills to your setup. Start with the recommended list.</p>
+      </div>
+
+      <div class="panel panel-amber" style="text-align:center; padding:1rem;">
+        <div style="font-size:2.2em; margin-bottom:0.3rem;">2–3</div>
+        <strong style="font-size:0.9em; display:block; margin-bottom:0.4rem; color:var(--amber);">Build Your Own</strong>
+        <p style="color:var(--muted); font-size:0.78em; line-height:1.35;">Use <code>/skill-creator</code> or turn a hard session into a skill. Make something <em>you</em> need.</p>
+      </div>
+
+      <div class="panel panel-cyan" style="text-align:center; padding:1rem;">
+        <div style="font-size:2.2em; margin-bottom:0.3rem;">🔍</div>
+        <strong style="font-size:0.9em; display:block; margin-bottom:0.4rem;">Browse &amp; Explore</strong>
+        <p style="color:var(--muted); font-size:0.78em; line-height:1.35;">Visit <a href="https://skills.sh">skills.sh</a> — discover what's out there. Find something surprising.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-amber" style="margin-top:1.2rem; text-align:center;">
+      <strong style="color:var(--amber);">Bonus:</strong> Share what you built with the team. Best skill gets bragging rights.
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  RESOURCES
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-corner" style="right:2rem; top:1.5rem; color:var(--cyan);">⚡</span>
+  <span class="slide-tag">{015}</span>
+  <div class="accent-line"></div>
+  <h2>Resources <span class="bolt-sm amber">⚡</span></h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; margin-top:0.5rem; align-items:start;">
+    <div>
+      <span class="res-cat">Official Docs</span>
+      <ul class="res-list">
+        <li><a href="https://code.claude.com/docs/en/skills">Extend Claude with Skills</a></li>
+        <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills Overview</a></li>
+        <li><a href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf">Complete Guide (PDF)</a></li>
+        <li><a href="https://github.com/anthropics/skills">Official Skills Repo</a></li>
+        <li><a href="https://anthropic.skilljar.com/claude-code-in-action">Claude Code in Action</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <span class="res-cat">Community</span>
+      <ul class="res-list">
+        <li><a href="https://skills.sh">skills.sh</a> — skills marketplace &amp; discovery</li>
+      </ul>
+    </div>
+
+    <div>
+      <span class="res-cat">Recommended Reading</span>
+      <ul class="res-list">
+        <li><a href="https://dev.to/magnusrodseth/how-claude-skills-replaced-our-documentation-emi">How Claude Skills Replaced Our Documentation</a> — DEV Community</li>
+        <li><a href="https://dev.to/jan_lucasandmann_bb9257c/claude-code-to-ai-os-blueprint-skills-hooks-agents-mcp-setup-in-2026-46gg">Claude Code to AI OS Blueprint</a> — Skills, Hooks, Agents &amp; MCP</li>
+        <li><a href="https://medium.com/@barronqasem/claude-code-2026-the-developer-guide-that-changes-how-you-build-software-49ef4164c030">The Developer Guide That Changes How You Build Software</a> — Medium</li>
+        <li><a href="https://medium.com/@writertripathi/20-mins-how-to-automate-your-developer-content-workflow-using-claude-skills-f16bf073205d">Automate Your Workflow Using Claude Skills</a> — Medium</li>
+        <li><a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow/">Inside the Workflow of Claude Code's Creator</a> — InfoQ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+  {016} Q&A
+═══════════════════════════════════════════════════════════════ -->
+<section data-background-color="#060A12">
+  <span class="bolt-bg" style="left:50%; top:50%; transform:translate(-50%,-50%); color:var(--cyan);">⚡</span>
+
+  <div style="height:100%; display:flex; flex-direction:column; justify-content:center; padding:2rem 0;">
+    <span class="slide-tag">{016}</span>
+    <div class="accent-line"></div>
+    <h2 style="font-size:3em; margin-bottom:0.5rem;">Q&amp;A? <span class="bolt-sm amber">⚡</span></h2>
+
+    <p style="color:var(--muted); font-style:italic; margin-bottom:1.5rem;">What's on your mind?</p>
+
+    <div class="cols-3" style="gap:1.25rem;">
+      <div class="panel panel-cyan" style="padding:0.6rem 0.9rem;">
+        <strong style="font-size:0.85em;">Getting started</strong>
+        <p style="color:var(--muted); font-size:0.72em; margin-top:0.3rem;">Which skills should I install first?</p>
+      </div>
+      <div class="panel panel-amber" style="padding:0.6rem 0.9rem;">
+        <strong style="font-size:0.85em; color:var(--amber);">Building skills</strong>
+        <p style="color:var(--muted); font-size:0.72em; margin-top:0.3rem;">How do I turn my workflow into a skill?</p>
+      </div>
+      <div class="panel panel-cyan" style="padding:0.6rem 0.9rem;">
+        <strong style="font-size:0.85em;">Team workflow</strong>
+        <p style="color:var(--muted); font-size:0.72em; margin-top:0.3rem;">How do we share and manage skills across projects?</p>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem; text-align:center;">
+      <p style="color:var(--muted); font-size:0.68em;">/skills &middot; /skill-creator &middot; /install-skill</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    progress: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    plugins: [ RevealNotes, RevealHighlight ]
+  });
+</script>
+</body>
+</html>
