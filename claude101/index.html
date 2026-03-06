@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude 101</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+
+  <style>
+    :root {
+      --dark:         #060A12;
+      --panel:        #0D1526;
+      --accent:       #AAFF00;
+      --amber:        #FFB020;
+      --text:         #DCE8F5;
+      --muted:        #7A9BBF;
+      --border:       rgba(170,255,0,0.15);
+      --border-amber: rgba(255,176,32,0.18);
+    }
+
+    /* Dot-grid background texture */
+    .reveal-viewport::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(170,255,0,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Bottom accent bar */
+    .reveal-viewport::after {
+      content: '';
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--amber), var(--accent));
+      z-index: 100;
+    }
+
+    .reveal {
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--text);
+      background: var(--dark);
+    }
+
+    .reveal .slides section {
+      text-align: left;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Typography */
+    .reveal h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    .reveal h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 1.5em;
+      margin: 0 0 0.15em 0;
+    }
+
+    .reveal p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.78em;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0.2em 0;
+    }
+
+    .reveal ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: block;
+    }
+
+    .reveal ul li {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.74em;
+      line-height: 1.5;
+      padding: 0.15em 0 0.15em 1.2em;
+      position: relative;
+      color: var(--text);
+    }
+
+    .reveal ul li::before {
+      content: '▸';
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-size: 0.8em;
+      top: 0.3em;
+    }
+
+    code, .reveal code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78em;
+      color: var(--accent);
+      background: rgba(170,255,0,0.08);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+
+    /* Accent line */
+    .accent-line {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 0.3em;
+    }
+    .accent-line.amber {
+      background: linear-gradient(90deg, var(--amber), transparent);
+    }
+
+    /* Slide tag */
+    .slide-tag {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.5em;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.3em;
+      opacity: 0.7;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.55em 0.85em;
+    }
+    .panel.amber { border-color: var(--border-amber); }
+
+    .panel-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.55em;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.3em;
+      display: block;
+    }
+    .panel-label.amber { color: var(--amber); }
+
+    /* Layouts */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7em;
+    }
+
+    /* Callout */
+    .callout {
+      background: rgba(170,255,0,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 0.4em 0.8em;
+      border-radius: 0 4px 4px 0;
+      margin-top: 0.5em;
+    }
+    .callout.amber {
+      background: rgba(255,176,32,0.05);
+      border-left-color: var(--amber);
+    }
+    .callout p { margin: 0; font-size: 0.72em; }
+
+    /* Filepath badge */
+    .filepath {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68em;
+      color: var(--amber);
+      background: rgba(255,176,32,0.07);
+      border: 1px solid rgba(255,176,32,0.2);
+      padding: 0.2em 0.55em;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.4em;
+    }
+    .filepath.green {
+      color: var(--accent);
+      background: rgba(170,255,0,0.06);
+      border-color: rgba(170,255,0,0.2);
+    }
+
+    /* Bolt treatments */
+    .bolt-bg {
+      position: absolute;
+      font-size: 18em;
+      opacity: 0.03;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      z-index: 0;
+    }
+    .bolt-sm {
+      font-size: 0.85em;
+      opacity: 0.65;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .bolt-sm.cyan  { color: var(--accent); }
+    .bolt-sm.amber { color: var(--amber); }
+    .bolt-corner {
+      position: absolute;
+      font-size: 6em;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* Goldilocks compare rows */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.55em 1.2em;
+      align-items: center;
+    }
+    .verdict {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.6em;
+      font-weight: 500;
+      padding: 0.25em 0.5em;
+      border-radius: 3px;
+      white-space: nowrap;
+      text-align: center;
+      margin-top: 0.1em;
+    }
+    .verdict.bad  { background: rgba(255,80,80,0.12); color: #FF6060; border: 1px solid rgba(255,80,80,0.2); }
+    .verdict.good { background: rgba(170,255,0,0.1);  color: var(--accent); border: 1px solid var(--border); }
+    .compare-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.78em;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .compare-text em { color: var(--muted); font-style: italic; }
+
+    /* Key item list (closing slide) */
+    .key-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8em;
+      padding: 0.18em 0;
+      border-bottom: 1px solid rgba(170,255,0,0.07);
+    }
+    .key-item:last-child { border-bottom: none; }
+    .key-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 1.5em;
+      line-height: 1.1;
+    }
+    .key-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.78em;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .key-text strong { font-weight: 600; }
+
+    /* Resource link truncation */
+    .panel a {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* z-index stacking */
+    section > *:not(.bolt-bg):not(.bolt-corner) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Reveal chrome */
+    .reveal .progress { color: var(--accent); }
+    .reveal .slide-number {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.55em;
+      color: var(--muted);
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 001 · TITLE                               -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="001">
+      <span class="bolt-bg" style="top:-0.05em;right:-0.12em;color:var(--accent)">⚡</span>
+
+      <div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:1em 2em;">
+        <span style="font-family:'Fira Code',monospace;font-size:0.52em;color:var(--muted);letter-spacing:0.22em;text-transform:uppercase;display:block;margin-bottom:0.6em;">Getting started</span>
+        <h1 style="font-size:3.5em;letter-spacing:-0.01em;">
+          Claude<br><span style="color:var(--accent);">101</span>
+        </h1>
+        <div style="width:80px;height:3px;background:linear-gradient(90deg,var(--accent),var(--amber));margin:0.55em 0 1em;"></div>
+        <p style="color:var(--muted);font-size:0.72em;line-height:1.55;margin:0;">
+          CLAUDE.md, prompting patterns, and staying in control.
+        </p>
+        <p style="margin-top:0.6em;font-family:'Fira Code',monospace;font-size:0.48em;color:var(--muted);opacity:0.55;letter-spacing:0.12em;">
+          MARCH 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 002 · CODE vs WEB vs WORK                 -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="002">
+      <span class="bolt-bg" style="top:-0.05em;right:-0.1em;color:var(--amber)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{001}</span>
+        <div class="accent-line amber"></div>
+        <h2><span class="bolt-sm amber">⚡</span> Which Claude Are You Using?</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.6em;margin-top:0.3em;font-size:0.72em;">
+          <div class="panel" style="border-color:rgba(170,255,0,0.7);background:rgba(170,255,0,0.06);box-shadow:0 0 18px rgba(170,255,0,0.12);">
+            <span class="panel-label" style="color:var(--accent);">Claude Code</span>
+            <ul style="margin:0.2em 0 0;">
+              <li>CLI / terminal</li>
+              <li>Filesystem &amp; shell</li>
+              <li>Reads CLAUDE.md</li>
+              <li>Agentic execution</li>
+              <li>Dev tasks</li>
+            </ul>
+          </div>
+          <div class="panel" style="border-color:rgba(255,176,32,0.25);">
+            <span class="panel-label amber">Claude Web</span>
+            <ul style="margin:0.2em 0 0;">
+              <li>Browser-based chat</li>
+              <li>Projects + memory</li>
+              <li>File uploads, artifacts</li>
+              <li>No shell or FS access</li>
+              <li>Writing, Q&amp;A</li>
+            </ul>
+          </div>
+          <div class="panel" style="border-color:rgba(120,160,220,0.8);background:rgba(120,160,220,0.07);box-shadow:0 0 18px rgba(120,160,220,0.15);">
+            <span class="panel-label" style="color:#78A0DC;">Claude Cowork</span>
+            <ul style="margin:0.2em 0 0;">
+              <li>Claude Code for non-devs</li>
+              <li>Agentic, set &amp; return</li>
+              <li>Local files, Drive, Gmail</li>
+              <li>macOS &amp; Windows</li>
+              <li>Knowledge workers</li>
+            </ul>
+          </div>
+          <div class="panel" style="border-color:rgba(180,140,255,0.25);">
+            <span class="panel-label" style="color:#B48CFF;">Claude Desktop</span>
+            <ul style="margin:0.2em 0 0;">
+              <li>macOS &amp; Windows</li>
+              <li>Local MCP servers</li>
+              <li>Files, DBs, memory</li>
+              <li>No browser needed</li>
+              <li>Local-first MCP</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.75em;">
+          <p>This deck is focused on <strong style="color:var(--accent);">Claude Code</strong> — but Cowork brings the same agentic power to anyone, no terminal required.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 003 · GLOBAL CLAUDE.MD                    -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="002">
+      <span class="bolt-bg" style="bottom:-0.15em;right:-0.1em;color:var(--amber)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{002}</span>
+        <div class="accent-line amber"></div>
+        <h2><span class="bolt-sm amber">⚡</span> Global CLAUDE.md</h2>
+
+        <div class="cols-2" style="margin-top:0.4em;align-items:start;">
+          <div>
+            <div class="filepath">~/.claude/CLAUDE.md</div>
+            <ul>
+              <li>Applies to <strong>every project</strong> on your machine</li>
+              <li>User-level persona &amp; expertise context</li>
+              <li>Dangerous command guardrails</li>
+              <li>Preferred tools, conventions &amp; MCP servers</li>
+            </ul>
+          </div>
+          <div>
+            <div class="panel amber">
+              <span class="panel-label amber">example</span>
+              <code style="display:block;white-space:pre;font-size:0.65em;color:var(--text);background:none;padding:0;line-height:1.4;">I'm an expert Drupal 11+
+developer — skip beginner
+explanations.
+
+Never force-push to git.
+Never drop DB tables
+without my confirmation.</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:0.4em;">
+          <p><strong style="color:var(--amber);">Not committed to git.</strong> Global, private, machine-local. Perfect for personal workflow preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 003 · MY GLOBAL CLAUDE.MD                 -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="003">
+      <span class="bolt-corner" style="bottom:0.4em;right:0.4em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.8em 2.8em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{003}</span>
+        <div class="accent-line amber"></div>
+        <h2 style="margin-bottom:0.2em;"><span class="bolt-sm amber">⚡</span> My Global CLAUDE.md</h2>
+
+        <div style="margin-top:0.5em;background:var(--panel);border:1px solid var(--border-amber);border-radius:4px;overflow:hidden;">
+          <div style="background:#0a0f1a;border-bottom:1px solid rgba(255,176,32,0.15);padding:0.4em 0.8em;display:flex;align-items:center;gap:0.5em;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#FF4D4D;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#FFB020;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#AAFF00;display:inline-block;"></span>
+            <span style="font-family:'Fira Code',monospace;font-size:0.55em;color:var(--muted);margin-left:0.4em;">~/.claude/CLAUDE.md</span>
+          </div>
+          <pre style="margin:0;padding:0.9em 1.2em;font-family:'Fira Code',monospace;font-size:0.68em;line-height:1.7;color:var(--text);overflow-y:auto;overflow-x:hidden;max-height:340px;white-space:pre-wrap;"><span style="color:var(--accent);"># Global Preferences</span>
+<span style="color:var(--muted);">-</span> I'm an expert Drupal 11+ developer -- skip beginner explanations
+<span style="color:var(--muted);">-</span> Be concise and direct
+
+<span style="color:var(--accent);">## Dangerous commands or destructive behaviour</span>
+Do not conduct dangerous or potentially destructive commands without prompting me:
+<span style="color:var(--muted);">-</span> When copying a DB from one env to another
+<span style="color:var(--muted);">-</span> Deleting files or folders outside of the current project
+<span style="color:var(--muted);">-</span> Running potential dangerous shell commands
+<span style="color:var(--muted);">-</span> Overwriting .env or config files  <span style="color:var(--muted);">-</span> Force-pushing to git
+
+<span style="color:var(--accent);">## MCP Servers</span>
+The following MCP servers are enabled. Use them whenever asked:
+<span style="color:var(--muted);">-</span> Github · Notion · Google Workspace · Atlassian/Jira · Slack
+
+<span style="color:var(--accent);">## Conventions</span>
+<span style="color:var(--muted);">-</span> I prefer markdown in documentation
+<span style="color:var(--muted);">-</span> Follow Drupal coding standards unless otherwise specified</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 004 · PROJECT CLAUDE.MD                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="003">
+      <span class="bolt-corner" style="top:0.25em;right:0.35em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{004}</span>
+        <div class="accent-line"></div>
+        <h2><span class="bolt-sm cyan">⚡</span> Project CLAUDE.md</h2>
+
+        <div class="cols-2" style="margin-top:0.4em;align-items:start;">
+          <div>
+            <div class="filepath green">./CLAUDE.md</div>
+            <ul>
+              <li>Lives in <strong>repo root</strong> — committed to git</li>
+              <li>Project standards, toolchain &amp; conventions</li>
+              <li>Architecture decisions &amp; patterns</li>
+              <li>What Claude should <em>never</em> touch</li>
+              <li>Bootstrap with <code>/init</code> — Claude reads &amp; drafts it</li>
+            </ul>
+          </div>
+          <div>
+            <div class="panel">
+              <span class="panel-label">example</span>
+              <code style="display:block;white-space:pre;font-size:0.65em;color:var(--text);background:none;padding:0;line-height:1.75;">Local dev: ddev
+After config changes:
+  ddev drush cim -y
+
+Follow PSR-12.
+Never edit settings.php
+directly.</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.4em;">
+          <p><strong style="color:var(--accent);">Committed to git.</strong> Project CLAUDE.md <em>overrides or extends</em> your global settings for that repo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- CSB · PROJECT CLAUDE.MD EXAMPLE           -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="csb">
+      <span class="bolt-corner" style="bottom:0.4em;right:0.4em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.8em 2.8em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{005}</span>
+        <div class="accent-line"></div>
+        <h2 style="margin-bottom:0.2em;"><span class="bolt-sm cyan">⚡</span> A Real Project CLAUDE.md</h2>
+
+        <div style="margin-top:0.5em;background:var(--panel);border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+          <div style="background:#0a0f1a;border-bottom:1px solid rgba(170,255,0,0.12);padding:0.4em 0.8em;display:flex;align-items:center;gap:0.5em;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#FF4D4D;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#FFB020;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#AAFF00;display:inline-block;"></span>
+            <span style="font-family:'Fira Code',monospace;font-size:0.55em;color:var(--muted);margin-left:0.4em;">~/projects/csbweb/CLAUDE.md</span>
+          </div>
+          <pre style="margin:0;padding:0.9em 1.2em;font-family:'Fira Code',monospace;font-size:0.68em;line-height:1.7;color:var(--text);overflow-y:auto;overflow-x:hidden;max-height:340px;white-space:pre-wrap;"><span style="color:var(--accent);"># csbweb — City of Santa Barbara Website</span>
+
+Drupal 11 multisite on Pantheon. Managed via DDEV locally.
+
+<span style="color:var(--accent);">## Pantheon site:</span> csbweb
+
+<span style="color:var(--accent);">## Local development</span>
+<span style="color:var(--muted);">-</span> DDEV project name: csbweb
+<span style="color:var(--muted);">-</span> Primary local URL: https://csbweb.ddev.site
+<span style="color:var(--muted);">-</span> Subsites: flysba · library · sbparksandrec · sbcleanenergy · statestreet · sustainability
+
+<span style="color:var(--accent);">## Config management</span>
+<span style="color:var(--muted);">-</span> Config sync directory: config/sync/
+<span style="color:var(--muted);">-</span> Uses config splits: local, dev, test, live
+<span style="color:var(--muted);">-</span> Deploy pattern: drush cim -y then drush cr after each deploy
+
+<span style="color:var(--accent);">## Domain Access subdomains</span>
+Each subdomain is a Domain Access domain. Domain-specific config lives in
+config/sync/domain.config.{domain_id}.{config_name}.yml
+
+<span style="color:var(--accent);">## Shield (HTTP Basic Auth)</span>
+Non-live environments protected via Shield module. Live domains have Shield disabled.
+
+<span style="color:var(--accent);">## Key custom modules</span>
+<span style="color:var(--muted);">-</span> citizen_custom/ — theme body classes, view filters
+<span style="color:var(--muted);">-</span> citizen_domain/ — Show On domain mapping
+<span style="color:var(--muted);">-</span> citizen_mailchimp/ — per-domain Mailchimp config
+<span style="color:var(--muted);">-</span> citizen_google_search/ — per-domain Google Search</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 004 · BOOTSTRAPPING WITH /INIT            -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="004">
+      <span class="bolt-corner" style="top:0.25em;right:0.35em;color:var(--amber)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{006}</span>
+        <div class="accent-line amber"></div>
+        <h2><span class="bolt-sm amber">⚡</span> Let Claude Write It</h2>
+
+        <div class="cols-2" style="margin-top:0.4em;gap:0.7em;align-items:start;">
+          <div>
+            <div class="panel amber">
+              <span class="panel-label amber">/init — project bootstrap</span>
+              <div style="background:var(--dark);border-radius:3px;padding:0.5em 0.75em;border:1px solid rgba(255,176,32,0.15);margin-top:0.3em;">
+                <code style="display:block;font-size:0.68em;color:var(--amber);">$ /init</code>
+                <code style="display:block;font-size:0.6em;color:var(--muted);margin-top:0.3em;line-height:1.6;">→ Scans repo structure<br>→ Detects stack &amp; toolchain<br>→ Drafts CLAUDE.md for review</code>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <span class="panel-label">ask claude to help refine it</span>
+              <ul style="margin:0.2em 0 0;">
+                <li>What context would help you work on this project?</li>
+                <li>Review my CLAUDE.md — what's missing or wrong?</li>
+                <li>What have I corrected you on that we should capture?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.4em;">
+          <p>
+            <strong style="color:var(--accent);">Think of it as an interview.</strong>
+            Claude can tell you exactly what information would make it faster and more accurate on your project.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 005 · KEEPING CLAUDE.MD FRESH             -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="005">
+      <span class="bolt-bg" style="bottom:-0.1em;left:-0.1em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{007}</span>
+        <div class="accent-line"></div>
+        <h2><span class="bolt-sm cyan">⚡</span> Keeping CLAUDE.md Fresh</h2>
+
+        <div class="cols-2" style="margin-top:0.4em;gap:0.7em;align-items:start;">
+          <div>
+            <div class="panel amber" style="margin-bottom:0.4em;">
+              <span class="panel-label amber">~/.claude/CLAUDE.md · global</span>
+              <ul style="margin-top:0;">
+                <li>Update when your toolchain changes</li>
+                <li>Add guardrails after any near-miss</li>
+                <li>Remove stale rules — Claude takes them literally</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="panel" style="margin-bottom:0.4em;">
+              <span class="panel-label">./CLAUDE.md · project</span>
+              <ul style="margin-top:0;">
+                <li>Treat it like a living architecture doc</li>
+                <li>Add notes after major refactors</li>
+                <li>Document gotchas Claude keeps getting wrong</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.3em;">
+          <p><strong style="color:var(--accent);">Rule of thumb:</strong> if you corrected Claude on the same thing twice, it belongs in CLAUDE.md.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 008 · CLAUDE SETTINGS                     -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="008">
+      <span class="bolt-corner" style="top:0.25em;right:0.35em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{008}</span>
+        <div class="accent-line"></div>
+        <h2><span class="bolt-sm cyan">⚡</span> Exploring Settings</h2>
+
+        <div class="cols-2" style="margin-top:0.4em;gap:0.7em;align-items:start;">
+          <div>
+            <div class="panel" style="margin-bottom:0.4em;">
+              <span class="panel-label">Claude Code — /settings</span>
+              <ul style="margin-top:0;">
+                <li>Permission mode (auto-approve, ask, deny)</li>
+                <li>Model selection &amp; MCP servers</li>
+                <li>Hooks — run shell commands on events</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="panel amber">
+              <span class="panel-label amber">claude.ai — Settings page</span>
+              <ul style="margin-top:0;">
+                <li>Memory on/off + view/edit memories</li>
+                <li>Default model preference</li>
+                <li>Integrations (Google Drive, etc.)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.3em;">
+          <p><strong style="color:var(--accent);">Project settings override global</strong> — scope your permissions close to where they're needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 009 · CLAUDE MEMORY                       -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="009">
+      <span class="bolt-bg" style="bottom:-0.1em;right:-0.1em;color:var(--amber)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{009}</span>
+        <div class="accent-line amber"></div>
+        <h2><span class="bolt-sm amber">⚡</span> Claude Memory — Pros &amp; Cons</h2>
+
+        <div class="cols-2" style="gap:0.7em;align-items:start;margin-top:0.3em;">
+          <div>
+            <div class="panel" style="border-color:rgba(170,255,0,0.2);">
+              <span class="panel-label" style="color:var(--accent);">pros</span>
+              <ul style="margin-top:0;">
+                <li>No re-explaining preferences each session</li>
+                <li>Captures corrections automatically</li>
+                <li>Personalizes tone, depth, and style over time</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="panel" style="border-color:rgba(255,80,80,0.2);">
+              <span class="panel-label" style="color:#FF6060;">cons</span>
+              <ul style="margin-top:0;">
+                <li>Memories can become outdated or wrong</li>
+                <li>Hidden context = less predictable behavior</li>
+                <li>Privacy: sensitive info may be stored</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:0.3em;">
+          <p>
+            <strong style="color:var(--amber);">Review your memories regularly.</strong>
+            Settings → Memory — view, edit, or delete entries at any time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 010 · GOLDILOCKS PROMPTING                -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="006">
+      <span class="bolt-bg" style="top:50%;left:50%;transform:translate(-50%,-55%);color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;">
+        <span class="slide-tag">{010}</span>
+        <div class="accent-line"></div>
+        <h2>⚡ Goldilocks Prompting</h2>
+
+        <p style="color:var(--muted);font-size:0.75em;margin:0 0 0.4em;">
+          Not too vague. Not too detailed. <strong style="color:var(--text);">Just right.</strong>
+        </p>
+
+        <div class="compare-grid">
+          <span class="verdict bad">too vague</span>
+          <span class="compare-text"><em>"Fix the bug."</em></span>
+          <span class="verdict bad">too much</span>
+          <span class="compare-text"><em>"Here are 600 words explaining every file, edge case, and historical decision in the system…"</em></span>
+          <span class="verdict good">just right</span>
+          <span class="compare-text">Clear <strong>goal</strong> + relevant <strong>context</strong> + key <strong>constraints</strong>. Give Claude the <em>why</em>, not just the <em>what</em>.</span>
+        </div>
+
+        <div class="callout" style="margin-top:1em;">
+          <p>
+            <strong style="color:var(--accent);">"The submit button on /checkout throws a 403 after login.</strong>
+            It worked before we added the access check in <code>my_module.module</code>. Don't touch the role logic."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 011 · CLAUDEX                             -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="012">
+      <span class="bolt-bg" style="top:50%;left:50%;transform:translate(-50%,-55%);color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{011}</span>
+        <div class="accent-line"></div>
+        <h2>claudex</h2>
+        <p style="font-size:0.78em;color:var(--muted);margin:0.2em 0 1.2em;">Skip all permission prompts — useful in sandboxed or fully-trusted environments.</p>
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+          <div style="background:#0a0f1a;border-bottom:1px solid rgba(170,255,0,0.1);padding:0.4em 0.8em;display:flex;align-items:center;gap:0.5em;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#FF4D4D;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#FFB020;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#AAFF00;display:inline-block;"></span>
+            <span style="font-family:'Fira Code',monospace;font-size:0.55em;color:var(--muted);margin-left:0.4em;">~/.bashrc &nbsp;·&nbsp; ~/.zshrc</span>
+          </div>
+          <div style="padding:1.2em 1.5em;">
+            <code style="display:block;font-family:'Fira Code',monospace;font-size:0.9em;color:var(--accent);letter-spacing:0.02em;">alias claudex='claude --dangerously-skip-permissions'</code>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:1em;">
+          <p><strong style="color:var(--amber);">Only use in sandboxed or trusted local environments.</strong> This bypasses all file, shell, and network permission checks — Claude will not ask before acting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 012 · RESOURCES                           -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="011">
+      <span class="bolt-bg" style="bottom:-0.15em;left:-0.1em;color:var(--accent)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{012}</span>
+        <div class="accent-line"></div>
+        <h2>⚡ Worth Bookmarking</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.7em;margin-top:0.4em;align-items:start;min-width:0;">
+
+          <div class="panel" style="min-width:0;">
+            <span class="panel-label">Claude Code — official docs</span>
+            <p style="font-size:0.7em;color:var(--muted);margin:0.1em 0 0.2em;">Slash commands, hooks, MCP, permissions.</p>
+            <a href="https://docs.anthropic.com/en/docs/claude-code" style="font-family:'Fira Code',monospace;font-size:0.65em;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(170,255,0,0.3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">docs.anthropic.com/en/docs/claude-code</a>
+          </div>
+
+          <div class="panel" style="min-width:0;">
+            <span class="panel-label">Prompt Engineering Guide</span>
+            <p style="font-size:0.7em;color:var(--muted);margin:0.1em 0 0.2em;">Anthropic's take on structured, effective prompting.</p>
+            <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering" style="font-family:'Fira Code',monospace;font-size:0.65em;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(170,255,0,0.3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">docs.anthropic.com/…/prompt-engineering</a>
+          </div>
+
+          <div class="panel amber" style="min-width:0;">
+            <span class="panel-label amber">Anthropic Academy</span>
+            <p style="font-size:0.7em;color:var(--muted);margin:0.1em 0 0.2em;">Structured courses and hands-on learning from Anthropic.</p>
+            <a href="https://www.anthropic.com/learn" style="font-family:'Fira Code',monospace;font-size:0.65em;color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,32,0.3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">anthropic.com/learn</a>
+          </div>
+
+        </div>
+
+        <div class="callout" style="margin-top:0.4em;">
+          <p>The docs ship fast — check the <strong style="color:var(--accent);">Changelog</strong> tab on docs.anthropic.com to stay current with new Claude Code features.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- 012 · TAKEAWAYS                           -->
+    <!-- ══════════════════════════════════════════ -->
+    <section data-background-color="#060A12" data-id="007">
+      <span class="bolt-corner" style="bottom:0.4em;right:0.4em;color:var(--amber)">⚡</span>
+
+      <div style="padding:0.5em 2em;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+        <span class="slide-tag">{013}</span>
+        <div class="accent-line"></div>
+        <h2>Key Takeaways</h2>
+
+        <div style="margin-top:0.6em;">
+          <div class="key-item">
+            <span class="key-num">01</span>
+            <span class="key-text"><strong>Global CLAUDE.md</strong> — personal defaults, guardrails, and workflow preferences. Machine-local, never committed.</span>
+          </div>
+          <div class="key-item">
+            <span class="key-num">02</span>
+            <span class="key-text"><strong>Project CLAUDE.md</strong> — per-repo rules committed to git. Shared with the team. Overrides global settings.</span>
+          </div>
+          <div class="key-item">
+            <span class="key-num">03</span>
+            <span class="key-text"><strong>Goldilocks prompting</strong> — goal + context + constraints. Skip the novel. Skip the one-liner.</span>
+          </div>
+          <div class="key-item">
+            <span class="key-num">04</span>
+            <span class="key-text"><strong>Let Claude do the work</strong> — ask it to write your CLAUDE.md, build a skill, explain a pattern. Don't just chat with it; put it to work.</span>
+          </div>
+        </div>
+
+        <div style="margin-top:0.4em;padding-top:0.4em;border-top:1px solid rgba(170,255,0,0.1);">
+          <p style="font-family:'Fira Code',monospace;font-size:0.52em;color:var(--muted);letter-spacing:0.1em;margin:0;">
+            ⚡ CLAUDE.md IS YOUR CONTRACT WITH CLAUDE
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    progress: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    plugins: [ RevealNotes, RevealHighlight ]
+  });
+</script>
+</body>
+</html>
